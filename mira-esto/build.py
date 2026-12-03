@@ -13,20 +13,20 @@ ROOT = Path(__file__).resolve().parent
 DUR = 8.80
 
 # ---------------------------------------------------------------- tiempos del original
-SALUDO = "eeeeeyyy"
-saludo_t = [round(0.03 + i * 0.052, 3) for i in range(len(SALUDO))]      # 0.03 → 0.45
+SALUDO = "Heeeeeyyy"
+saludo_t = [round(0.03 + i * 0.42 / (len(SALUDO) - 1), 3) for i in range(len(SALUDO))]   # 0.03 → 0.45
 SALUDO_FIN = 0.5
 PARA = [(0.70, 640, 430), (0.80, 120, 990), (0.90, 470, 1190), (1.10, 560, 1530)]   # t, x, y del "¡pará!"
 GRILLA, GRILLA_FIN = 1.5, 2.27
 MIRA_T = 1.75
 # fotos de a una: (archivo, inicio, x, y del "esto")
-FOTOS = [("f1", 2.27, 300, 330), ("f2", 3.0, 260, 360), ("f3", 3.6, 270, 330), ("f4", 4.27, 250, 330),
-         ("f5", 4.8, 540, 1700), ("f6", 5.4, 260, 300), ("f7", 6.0, 800, 1650)]
+FOTOS = [("f1", 2.27, 820, 1640), ("f2", 3.0, 260, 360), ("f3", 3.6, 270, 330), ("f4", 4.27, 830, 520),
+         ("f5", 4.8, 540, 1700), ("f6", 5.4, 260, 300), ("f9", 6.0, 150, 990)]
 FINAL = 6.67
-Y_TXT = "yyyyyyyyy"
-y_t = [round(6.72 + i * 0.075, 3) for i in range(len(Y_TXT))]           # 6.72 → 7.32
+Y_TXT = "aaaaaannnddd"
+y_t = [round(6.72 + i * 0.6 / (len(Y_TXT) - 1), 3) for i in range(len(Y_TXT))]   # 6.72 → 7.32
 Y_FIN = 7.97
-ESTO_FINAL = (8.2, 540, 1640)
+ESTO_FINAL = (8.2, 540, 640)
 
 
 def spans(text, p):
@@ -42,11 +42,11 @@ for k, (f, t, x, y) in enumerate(FOTOS):
     end = FOTOS[k + 1][1] if k + 1 < len(FOTOS) else FINAL
     videos += f'''
       <img id="p-{f}" class="clip foto" src="assets/fotos/{f}.jpg" data-start="{t:.2f}" data-duration="{end - t:.2f}" data-track-index="0" alt="" />
-      <div id="e-{f}" class="clip esto" data-start="{t:.2f}" data-duration="{end - t:.2f}" data-track-index="2" data-track-kind="graphics" style="left:{x - 200}px; top:{y}px">esto</div>'''
+      <div id="e-{f}" class="clip esto" data-start="{t:.2f}" data-duration="{end - t:.2f}" data-track-index="2" data-track-kind="graphics" style="left:{x - 200}px; top:{y}px">this</div>'''
     js.append(f'tl.fromTo("#p-{f}", {{ scale: 1.0 }}, {{ scale: 1.04, duration: {end - t:.2f}, ease: "none" }}, {t:.2f});')
 
 para_html = "".join(
-    f'<div id="pa{i}" class="para" style="left:{x - 200}px; top:{y}px">¡pará!</div>' for i, (_, x, y) in enumerate(PARA))
+    f'<div id="pa{i}" class="para" style="left:{x - 200}px; top:{y}px">Stop!</div>' for i, (_, x, y) in enumerate(PARA))
 for i, (t, _, _) in enumerate(PARA):
     js.append(f'tl.set("#pa{i}", {{ opacity: 1 }}, {t});')
     if i + 1 < len(PARA):
@@ -75,10 +75,9 @@ doc = f'''<!doctype html>
       body {{ font-family: "Comfortaa", sans-serif; color: var(--pincipal); }}
       .ch {{ opacity: 0; }}
       /* borde blanco nítido, sin difuminados */
-      .borde {{ -webkit-text-stroke: 9px var(--blanco); paint-order: stroke fill; }}
 
       #apertura {{ position: absolute; inset: 0; background: var(--terciario); z-index: 3; }}
-      #saludo {{ position: absolute; left: 150px; top: 780px; font-size: 92px; font-weight: 700; color: var(--blanco); letter-spacing: -0.01em; -webkit-text-stroke: 8px var(--pincipal); paint-order: stroke fill; }}
+      #saludo {{ position: absolute; left: 150px; top: 780px; font-size: 92px; font-weight: 700; letter-spacing: -0.01em; }}
       .para {{ position: absolute; width: 400px; text-align: center; font-size: 96px; font-weight: 700; color: var(--pincipal); opacity: 0; }}
 
       #grilla {{ position: absolute; inset: 0; background: var(--blanco); z-index: 3; overflow: hidden; }}
@@ -87,8 +86,9 @@ doc = f'''<!doctype html>
 
       .foto, #p-final {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }}
       .esto {{ position: absolute; width: 400px; text-align: center; font-family: "Playfair Display Italic", serif; font-style: italic; font-weight: 500;
-        font-size: 84px; z-index: 2; -webkit-text-stroke: 9px var(--blanco); paint-order: stroke fill; }}
-      #ys {{ position: absolute; left: 0; top: 1120px; width: 1080px; text-align: center; font-size: 120px; font-weight: 700; letter-spacing: -0.02em; z-index: 2; }}
+        font-size: 84px; z-index: 2; }}
+      #logo {{ position: absolute; left: 450px; top: 250px; width: 180px; height: auto; z-index: 3; }}
+      #ys {{ position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; font-size: 120px; font-weight: 700; letter-spacing: -0.02em; z-index: 2; }}
     </style>
   </head>
   <body>
@@ -101,12 +101,13 @@ doc = f'''<!doctype html>
       </div>
 
       <div id="grilla" class="clip" data-start="{GRILLA:.2f}" data-duration="{GRILLA_FIN - GRILLA:.2f}" data-track-index="1" data-track-kind="graphics">{tiles}</div>
-      <div id="mira" class="clip borde" data-start="{MIRA_T:.2f}" data-duration="{GRILLA_FIN - MIRA_T:.2f}" data-track-index="2" data-track-kind="graphics">mirá</div>
+      <div id="mira" class="clip" data-start="{MIRA_T:.2f}" data-duration="{GRILLA_FIN - MIRA_T:.2f}" data-track-index="2" data-track-kind="graphics">look at</div>
 {videos}
 
-      <img id="p-final" class="clip" src="assets/fotos/f9.jpg" data-start="{FINAL:.2f}" data-duration="{DUR - FINAL:.2f}" data-track-index="0" alt="" />
-      <div id="ys" class="clip borde" data-start="{FINAL:.2f}" data-duration="{Y_FIN + 0.12 - FINAL:.2f}" data-track-index="2" data-track-kind="graphics">{spans(Y_TXT, "y")}</div>
-      <div id="e-final" class="clip esto" data-start="{ESTO_FINAL[0]:.2f}" data-duration="{DUR - ESTO_FINAL[0]:.2f}" data-track-index="2" data-track-kind="graphics" style="left:{ESTO_FINAL[1] - 200}px; top:{ESTO_FINAL[2]}px">esto</div>
+      <img id="p-final" class="clip" src="assets/fotos/f8.jpg" data-start="{FINAL:.2f}" data-duration="{DUR - FINAL:.2f}" data-track-index="0" alt="" />
+      <div id="ys" class="clip" data-start="{FINAL:.2f}" data-duration="{Y_FIN + 0.12 - FINAL:.2f}" data-track-index="2" data-track-kind="graphics">{spans(Y_TXT, "y")}</div>
+      <div id="e-final" class="clip esto" data-start="{ESTO_FINAL[0]:.2f}" data-duration="{DUR - ESTO_FINAL[0]:.2f}" data-track-index="2" data-track-kind="graphics" style="left:{ESTO_FINAL[1] - 200}px; top:{ESTO_FINAL[2]}px">this</div>
+      <img id="logo" class="clip" src="assets/logo-nido-home-deco-pincipal.png" data-start="{FINAL:.2f}" data-duration="{DUR - FINAL:.2f}" data-track-index="3" alt="nido home &amp; deco" />
     </div>
 
     <script>
