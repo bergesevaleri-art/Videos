@@ -26,12 +26,13 @@
       .foto, #p-final { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
       .esto { position: absolute; width: 400px; text-align: center; font-family: "Playfair Display Italic", serif; font-style: italic; font-weight: 500;
         font-size: 84px; z-index: 2; }
-      #logo { position: absolute; left: 450px; top: 250px; width: 180px; height: auto; z-index: 3; }
+      #placa { position: absolute; inset: 0; background: var(--terciario); z-index: 5; }
+      #logo { position: absolute; left: 410px; top: 870px; width: 260px; height: auto; }
       #ys { position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; font-size: 120px; font-weight: 700; letter-spacing: -0.02em; z-index: 2; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="8.80" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.00" data-width="1080" data-height="1920">
       <audio id="referencia" class="clip" src="assets/audio/referencia.m4a" data-start="0" data-duration="8.80" data-track-index="10" data-volume="1"></audio>
 
       <div id="apertura" class="clip" data-start="0" data-duration="1.50" data-track-index="1" data-track-kind="graphics">
@@ -60,7 +61,9 @@
       <img id="p-final" class="clip" src="assets/fotos/f8.jpg" data-start="6.67" data-duration="2.13" data-track-index="0" alt="" />
       <div id="ys" class="clip" data-start="6.67" data-duration="1.42" data-track-index="2" data-track-kind="graphics"><span id="y0" class="ch">a</span><span id="y1" class="ch">a</span><span id="y2" class="ch">a</span><span id="y3" class="ch">a</span><span id="y4" class="ch">a</span><span id="y5" class="ch">a</span><span id="y6" class="ch">n</span><span id="y7" class="ch">n</span><span id="y8" class="ch">n</span><span id="y9" class="ch">d</span><span id="y10" class="ch">d</span><span id="y11" class="ch">d</span></div>
       <div id="e-final" class="clip esto" data-start="8.20" data-duration="0.60" data-track-index="2" data-track-kind="graphics" style="left:340px; top:640px">this</div>
-      <img id="logo" class="clip" src="assets/logo-nido-home-deco-pincipal.png" data-start="6.67" data-duration="2.13" data-track-index="3" alt="nido home &amp; deco" />
+      <div id="placa" class="clip" data-start="8.80" data-duration="1.20" data-track-index="3" data-track-kind="graphics">
+        <img id="logo" src="assets/logo-nido-home-deco-pincipal.png" alt="nido home &amp; deco" />
+      </div>
     </div>
 
     <script>
@@ -103,6 +106,7 @@
       tl.set("#y11", { opacity: 1 }, 7.32);
       tl.to("#ys", { opacity: 0, duration: 0.12 }, 7.97);
       tl.fromTo("#p-final", { scale: 1.0 }, { scale: 1.05, duration: 2.13, ease: "none" }, 6.67);
+      tl.fromTo("#logo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 8.90);
       tl.fromTo("#grilla", { scale: 1.06 }, { scale: 1.0, duration: 0.77, ease: "power2.out" }, 1.5);
       window.__timelines["main"] = tl;
     </script>

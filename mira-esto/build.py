@@ -10,7 +10,8 @@ import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DUR = 8.80
+PLACA = 8.80          # termina el audio del trend: placa final lisa con el logo
+DUR = 10.0
 
 # ---------------------------------------------------------------- tiempos del original
 SALUDO = "Heeeeeyyy"
@@ -55,7 +56,8 @@ js += [f'tl.set("#s{i}", {{ opacity: 1 }}, {t});' for i, t in enumerate(saludo_t
 js.append(f'tl.to("#saludo", {{ opacity: 0, duration: 0.1 }}, {SALUDO_FIN});')
 js += [f'tl.set("#y{i}", {{ opacity: 1 }}, {t});' for i, t in enumerate(y_t)]
 js.append(f'tl.to("#ys", {{ opacity: 0, duration: 0.12 }}, {Y_FIN});')
-js.append(f'tl.fromTo("#p-final", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {DUR - FINAL:.2f}, ease: "none" }}, {FINAL});')
+js.append(f'tl.fromTo("#p-final", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {PLACA - FINAL:.2f}, ease: "none" }}, {FINAL});')
+js.append(f'tl.fromTo("#logo", {{ opacity: 0, scale: 0.9 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }}, {PLACA + 0.1:.2f});')
 js.append(f'tl.fromTo("#grilla", {{ scale: 1.06 }}, {{ scale: 1.0, duration: {GRILLA_FIN - GRILLA:.2f}, ease: "power2.out" }}, {GRILLA});')
 all_js = "\n".join("      " + x for x in js)
 
@@ -87,13 +89,14 @@ doc = f'''<!doctype html>
       .foto, #p-final {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }}
       .esto {{ position: absolute; width: 400px; text-align: center; font-family: "Playfair Display Italic", serif; font-style: italic; font-weight: 500;
         font-size: 84px; z-index: 2; }}
-      #logo {{ position: absolute; left: 450px; top: 250px; width: 180px; height: auto; z-index: 3; }}
+      #placa {{ position: absolute; inset: 0; background: var(--terciario); z-index: 5; }}
+      #logo {{ position: absolute; left: 410px; top: 870px; width: 260px; height: auto; }}
       #ys {{ position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; font-size: 120px; font-weight: 700; letter-spacing: -0.02em; z-index: 2; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR:.2f}" data-width="1080" data-height="1920">
-      <audio id="referencia" class="clip" src="assets/audio/referencia.m4a" data-start="0" data-duration="{DUR:.2f}" data-track-index="10" data-volume="1"></audio>
+      <audio id="referencia" class="clip" src="assets/audio/referencia.m4a" data-start="0" data-duration="{PLACA:.2f}" data-track-index="10" data-volume="1"></audio>
 
       <div id="apertura" class="clip" data-start="0" data-duration="{GRILLA:.2f}" data-track-index="1" data-track-kind="graphics">
         <div id="saludo">{spans(SALUDO, "s")}</div>
@@ -104,10 +107,12 @@ doc = f'''<!doctype html>
       <div id="mira" class="clip" data-start="{MIRA_T:.2f}" data-duration="{GRILLA_FIN - MIRA_T:.2f}" data-track-index="2" data-track-kind="graphics">look at</div>
 {videos}
 
-      <img id="p-final" class="clip" src="assets/fotos/f8.jpg" data-start="{FINAL:.2f}" data-duration="{DUR - FINAL:.2f}" data-track-index="0" alt="" />
+      <img id="p-final" class="clip" src="assets/fotos/f8.jpg" data-start="{FINAL:.2f}" data-duration="{PLACA - FINAL:.2f}" data-track-index="0" alt="" />
       <div id="ys" class="clip" data-start="{FINAL:.2f}" data-duration="{Y_FIN + 0.12 - FINAL:.2f}" data-track-index="2" data-track-kind="graphics">{spans(Y_TXT, "y")}</div>
-      <div id="e-final" class="clip esto" data-start="{ESTO_FINAL[0]:.2f}" data-duration="{DUR - ESTO_FINAL[0]:.2f}" data-track-index="2" data-track-kind="graphics" style="left:{ESTO_FINAL[1] - 200}px; top:{ESTO_FINAL[2]}px">this</div>
-      <img id="logo" class="clip" src="assets/logo-nido-home-deco-pincipal.png" data-start="{FINAL:.2f}" data-duration="{DUR - FINAL:.2f}" data-track-index="3" alt="nido home &amp; deco" />
+      <div id="e-final" class="clip esto" data-start="{ESTO_FINAL[0]:.2f}" data-duration="{PLACA - ESTO_FINAL[0]:.2f}" data-track-index="2" data-track-kind="graphics" style="left:{ESTO_FINAL[1] - 200}px; top:{ESTO_FINAL[2]}px">this</div>
+      <div id="placa" class="clip" data-start="{PLACA:.2f}" data-duration="{DUR - PLACA:.2f}" data-track-index="3" data-track-kind="graphics">
+        <img id="logo" src="assets/logo-nido-home-deco-pincipal.png" alt="nido home &amp; deco" />
+      </div>
     </div>
 
     <script>
