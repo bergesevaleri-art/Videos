@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Comfortaa"; src: url("assets/fonts/Comfortaa-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; }
+      @font-face { font-family: "Playfair Display Italic"; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+      /* paleta del design system Nido */
+      :root { --pincipal: #9b4c26; --secundario: #7b745a; --terciario: #e0b7a6; --blanco: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--blanco); }
+      body { font-family: "Comfortaa", sans-serif; color: var(--pincipal); }
+      .ch { opacity: 0; }
+      /* borde blanco nítido, sin difuminados */
+      .borde { -webkit-text-stroke: 9px var(--blanco); paint-order: stroke fill; }
+
+      #apertura { position: absolute; inset: 0; background: var(--terciario); z-index: 3; }
+      #saludo { position: absolute; left: 150px; top: 780px; font-size: 92px; font-weight: 700; color: var(--blanco); letter-spacing: -0.01em; -webkit-text-stroke: 8px var(--pincipal); paint-order: stroke fill; }
+      .para { position: absolute; width: 400px; text-align: center; font-size: 96px; font-weight: 700; color: var(--pincipal); opacity: 0; }
+
+      #grilla { position: absolute; inset: 0; background: var(--blanco); z-index: 3; overflow: hidden; }
+      .tile { position: absolute; width: 356px; height: 636px; object-fit: cover; }
+      #mira { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; font-size: 96px; font-weight: 700; z-index: 4; }
+
+      .foto, #p-final { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .esto { position: absolute; width: 400px; text-align: center; font-family: "Playfair Display Italic", serif; font-style: italic; font-weight: 500;
+        font-size: 84px; z-index: 2; -webkit-text-stroke: 9px var(--blanco); paint-order: stroke fill; }
+      #ys { position: absolute; left: 0; top: 1120px; width: 1080px; text-align: center; font-size: 120px; font-weight: 700; letter-spacing: -0.02em; z-index: 2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8.80" data-width="1080" data-height="1920">
+      <audio id="referencia" class="clip" src="assets/audio/referencia.m4a" data-start="0" data-duration="8.80" data-track-index="10" data-volume="1"></audio>
+
+      <div id="apertura" class="clip" data-start="0" data-duration="1.50" data-track-index="1" data-track-kind="graphics">
+        <div id="saludo"><span id="s0" class="ch">e</span><span id="s1" class="ch">e</span><span id="s2" class="ch">e</span><span id="s3" class="ch">e</span><span id="s4" class="ch">e</span><span id="s5" class="ch">y</span><span id="s6" class="ch">y</span><span id="s7" class="ch">y</span></div>
+        <div id="pa0" class="para" style="left:440px; top:430px">¡pará!</div><div id="pa1" class="para" style="left:-80px; top:990px">¡pará!</div><div id="pa2" class="para" style="left:270px; top:1190px">¡pará!</div><div id="pa3" class="para" style="left:360px; top:1530px">¡pará!</div>
+      </div>
+
+      <div id="grilla" class="clip" data-start="1.50" data-duration="0.77" data-track-index="1" data-track-kind="graphics"><img class="tile" src="assets/fotos/f1.jpg" style="left:0px; top:0px" alt="" /><img class="tile" src="assets/fotos/f2.jpg" style="left:362px; top:0px" alt="" /><img class="tile" src="assets/fotos/f3.jpg" style="left:724px; top:0px" alt="" /><img class="tile" src="assets/fotos/f4.jpg" style="left:0px; top:642px" alt="" /><img class="tile" src="assets/fotos/f5.jpg" style="left:362px; top:642px" alt="" /><img class="tile" src="assets/fotos/f6.jpg" style="left:724px; top:642px" alt="" /><img class="tile" src="assets/fotos/f7.jpg" style="left:0px; top:1284px" alt="" /><img class="tile" src="assets/fotos/f8.jpg" style="left:362px; top:1284px" alt="" /><img class="tile" src="assets/fotos/f9.jpg" style="left:724px; top:1284px" alt="" /></div>
+      <div id="mira" class="clip borde" data-start="1.75" data-duration="0.52" data-track-index="2" data-track-kind="graphics">mirá</div>
+
+      <img id="p-f1" class="clip foto" src="assets/fotos/f1.jpg" data-start="2.27" data-duration="0.73" data-track-index="0" alt="" />
+      <div id="e-f1" class="clip esto" data-start="2.27" data-duration="0.73" data-track-index="2" data-track-kind="graphics" style="left:100px; top:330px">esto</div>
+      <img id="p-f2" class="clip foto" src="assets/fotos/f2.jpg" data-start="3.00" data-duration="0.60" data-track-index="0" alt="" />
+      <div id="e-f2" class="clip esto" data-start="3.00" data-duration="0.60" data-track-index="2" data-track-kind="graphics" style="left:60px; top:360px">esto</div>
+      <img id="p-f3" class="clip foto" src="assets/fotos/f3.jpg" data-start="3.60" data-duration="0.67" data-track-index="0" alt="" />
+      <div id="e-f3" class="clip esto" data-start="3.60" data-duration="0.67" data-track-index="2" data-track-kind="graphics" style="left:70px; top:330px">esto</div>
+      <img id="p-f4" class="clip foto" src="assets/fotos/f4.jpg" data-start="4.27" data-duration="0.53" data-track-index="0" alt="" />
+      <div id="e-f4" class="clip esto" data-start="4.27" data-duration="0.53" data-track-index="2" data-track-kind="graphics" style="left:50px; top:330px">esto</div>
+      <img id="p-f5" class="clip foto" src="assets/fotos/f5.jpg" data-start="4.80" data-duration="0.60" data-track-index="0" alt="" />
+      <div id="e-f5" class="clip esto" data-start="4.80" data-duration="0.60" data-track-index="2" data-track-kind="graphics" style="left:340px; top:1700px">esto</div>
+      <img id="p-f6" class="clip foto" src="assets/fotos/f6.jpg" data-start="5.40" data-duration="0.60" data-track-index="0" alt="" />
+      <div id="e-f6" class="clip esto" data-start="5.40" data-duration="0.60" data-track-index="2" data-track-kind="graphics" style="left:60px; top:300px">esto</div>
+      <img id="p-f7" class="clip foto" src="assets/fotos/f7.jpg" data-start="6.00" data-duration="0.67" data-track-index="0" alt="" />
+      <div id="e-f7" class="clip esto" data-start="6.00" data-duration="0.67" data-track-index="2" data-track-kind="graphics" style="left:600px; top:1650px">esto</div>
+
+      <img id="p-final" class="clip" src="assets/fotos/f9.jpg" data-start="6.67" data-duration="2.13" data-track-index="0" alt="" />
+      <div id="ys" class="clip borde" data-start="6.67" data-duration="1.42" data-track-index="2" data-track-kind="graphics"><span id="y0" class="ch">y</span><span id="y1" class="ch">y</span><span id="y2" class="ch">y</span><span id="y3" class="ch">y</span><span id="y4" class="ch">y</span><span id="y5" class="ch">y</span><span id="y6" class="ch">y</span><span id="y7" class="ch">y</span><span id="y8" class="ch">y</span></div>
+      <div id="e-final" class="clip esto" data-start="8.20" data-duration="0.60" data-track-index="2" data-track-kind="graphics" style="left:340px; top:1640px">esto</div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p-f1", { scale: 1.0 }, { scale: 1.04, duration: 0.73, ease: "none" }, 2.27);
+      tl.fromTo("#p-f2", { scale: 1.0 }, { scale: 1.04, duration: 0.60, ease: "none" }, 3.00);
+      tl.fromTo("#p-f3", { scale: 1.0 }, { scale: 1.04, duration: 0.67, ease: "none" }, 3.60);
+      tl.fromTo("#p-f4", { scale: 1.0 }, { scale: 1.04, duration: 0.53, ease: "none" }, 4.27);
+      tl.fromTo("#p-f5", { scale: 1.0 }, { scale: 1.04, duration: 0.60, ease: "none" }, 4.80);
+      tl.fromTo("#p-f6", { scale: 1.0 }, { scale: 1.04, duration: 0.60, ease: "none" }, 5.40);
+      tl.fromTo("#p-f7", { scale: 1.0 }, { scale: 1.04, duration: 0.67, ease: "none" }, 6.00);
+      tl.set("#pa0", { opacity: 1 }, 0.7);
+      tl.set("#pa0", { opacity: 0 }, 0.8);
+      tl.set("#pa1", { opacity: 1 }, 0.8);
+      tl.set("#pa1", { opacity: 0 }, 0.9);
+      tl.set("#pa2", { opacity: 1 }, 0.9);
+      tl.set("#pa2", { opacity: 0 }, 1.1);
+      tl.set("#pa3", { opacity: 1 }, 1.1);
+      tl.set("#s0", { opacity: 1 }, 0.03);
+      tl.set("#s1", { opacity: 1 }, 0.082);
+      tl.set("#s2", { opacity: 1 }, 0.134);
+      tl.set("#s3", { opacity: 1 }, 0.186);
+      tl.set("#s4", { opacity: 1 }, 0.238);
+      tl.set("#s5", { opacity: 1 }, 0.29);
+      tl.set("#s6", { opacity: 1 }, 0.342);
+      tl.set("#s7", { opacity: 1 }, 0.394);
+      tl.to("#saludo", { opacity: 0, duration: 0.1 }, 0.5);
+      tl.set("#y0", { opacity: 1 }, 6.72);
+      tl.set("#y1", { opacity: 1 }, 6.795);
+      tl.set("#y2", { opacity: 1 }, 6.87);
+      tl.set("#y3", { opacity: 1 }, 6.945);
+      tl.set("#y4", { opacity: 1 }, 7.02);
+      tl.set("#y5", { opacity: 1 }, 7.095);
+      tl.set("#y6", { opacity: 1 }, 7.17);
+      tl.set("#y7", { opacity: 1 }, 7.245);
+      tl.set("#y8", { opacity: 1 }, 7.32);
+      tl.to("#ys", { opacity: 0, duration: 0.12 }, 7.97);
+      tl.fromTo("#p-final", { scale: 1.0 }, { scale: 1.05, duration: 2.13, ease: "none" }, 6.67);
+      tl.fromTo("#grilla", { scale: 1.06 }, { scale: 1.0, duration: 0.77, ease: "power2.out" }, 1.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
